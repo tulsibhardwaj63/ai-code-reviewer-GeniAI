@@ -1,0 +1,44 @@
+{
+  "name": "ai-code-reviewer-GeniAI",
+  "displayName": "AI Code Reviewer GeniAI",
+  "description": "AI-powered code review and auto-fix using Gemini",
+  "version": "0.0.3",
+  "icon": "icon.png",
+  "publisher": "tulsibhardwaj63",
+
+  "type": "module",
+  "main": "./src/extension.js",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "activationEvents": [
+    "onCommand:aiCodeReviewer.reviewProject",
+    "onCommand:aiCodeReviewer.changeApiKey"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "aiCodeReviewer.reviewProject",
+        "title": "Review Project with AI"
+      },
+      {
+        "command": "aiCodeReviewer.changeApiKey",
+        "title": "Change Gemini API Key"
+      }
+    ],
+    "configuration": {
+      "title": "AI Code Reviewer GeniAI",
+      "properties": {
+        "aiCodeReviewer.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Your Gemini API Key"
+        }
+      }
+    }
+  },
+  
+  "dependencies": {
+    "@google/genai": "^0.8.0"
+  }
+}
